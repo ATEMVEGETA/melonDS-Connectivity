@@ -3,6 +3,9 @@
 #define MELONDS_WIFI_PROFILE_SELECTION_H
 
 #include <string_view>
+#ifdef MELONDS_CONNECTIVITY_DIAGNOSTICS
+#include <cstdlib>
+#endif
 #include "WifiBackend.h"
 
 namespace melonDS
@@ -12,6 +15,18 @@ constexpr WifiProfile WifiProfileForGameCode(std::string_view code)
     const auto game = code.substr(0, 3);
     return game == "ARG" || game == "YP2" || game == "B3R"
         ? WifiProfile::Ranger : WifiProfile::Legacy;
+}
+
+inline WifiProfile ConnectivityWifiProfileForGameCode(std::string_view code)
+{
+#ifdef MELONDS_CONNECTIVITY_DIAGNOSTICS
+    if (const char* value = std::getenv("MELONDS_TEST_WIFI_PROFILE"))
+    {
+        if (std::string_view(value) == "ranger") return WifiProfile::Ranger;
+        if (std::string_view(value) == "legacy") return WifiProfile::Legacy;
+    }
+#endif
+    return WifiProfileForGameCode(code);
 }
 }
 #endif

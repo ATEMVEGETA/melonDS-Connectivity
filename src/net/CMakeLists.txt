@@ -18,6 +18,10 @@ target_include_directories(net-utils PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
+if(MELONDS_CONNECTIVITY_DIAGNOSTICS)
+    target_compile_definitions(net-utils PRIVATE MELONDS_CONNECTIVITY_DIAGNOSTICS)
+endif()
+
 option(USE_SYSTEM_LIBSLIRP "Use system libslirp instead of the bundled version" OFF)
 if (USE_SYSTEM_LIBSLIRP)
     pkg_check_modules(Slirp REQUIRED IMPORTED_TARGET slirp)

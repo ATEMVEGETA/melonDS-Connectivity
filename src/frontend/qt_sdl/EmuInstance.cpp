@@ -1273,8 +1273,14 @@ bool EmuInstance::updateConsole() noexcept
         nextndscart = std::move(nextCart);
         changeCart = false;
     }
-    const auto profile = WifiProfileForGameCode(nextndscart
+    const auto profile = ConnectivityWifiProfileForGameCode(nextndscart
         ? std::string_view(nextndscart->GetHeader().GameCode, 4) : std::string_view{});
+#ifdef MELONDS_CONNECTIVITY_DIAGNOSTICS
+    Log(Info, "Connectivity diagnostic: instance=%d game=%.4s radio=%s\n", instanceID,
+        nextndscart ? nextndscart->GetHeader().GameCode : "----",
+        profile == WifiProfile::Ranger ? "ranger" : "legacy");
+    fflush(stdout);
+#endif
 
     if (auto* cartsd = dynamic_cast<NDSCart::CartSD*>(nextndscart.get()))
     {
