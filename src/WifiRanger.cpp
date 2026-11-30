@@ -404,7 +404,7 @@ void WifiRanger::SetIRQ13()
 {
     SetIRQ(13);
 
-    if ((IOPORT(W_ModeWEP) & 0x7) == 0)
+    if ((IOPORT(W_ModeWEP) & 0x7) != 3)
     {
         if (!(IOPORT(W_PowerTX) & (1<<1)))
         {

@@ -363,7 +363,7 @@ void WifiLegacy::SetIRQ13()
 {
     SetIRQ(13);
 
-    if ((IOPORT(W_ModeWEP) & 0x7) == 0 && !(IOPORT(W_PowerTX) & 0x0002))
+    if (!(IOPORT(W_PowerTX) & 0x0002))
     {
         IOPORT(0x034) = 0x0002;
         //PowerDown();

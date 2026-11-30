@@ -1,4 +1,4 @@
-# melonDS Connectivity Nightly LAN Test (Unofficial)
+# melonDS Connectivity Nightly LAN Test 2 (Unofficial)
 
 Connectivity r2 merged with official melonDS development commit
 `ff972523f8a70e877dd054439876c3c8c6b79197` (2026-11-22).
@@ -59,10 +59,13 @@ late connection and reconnection, absent PocketWalker/serial peers, backend sele
 lifecycle and native beacon lengths, actual frontend settings, clean-profile startup and shutdown.
 The r2 tests also cover Legacy/Ranger beacon delivery and a synthetic guest powering off
 followed by ROM reload in the same window and a Ranger-profile cartridge opening second.
-The maintainer also confirmed the connectivity checks in games on Windows, including
+On the original 1.1 r2 base, the maintainer confirmed the game checks on Windows, including
 a Ranger transfer with Ranger opened second and ROM reload after a Wii connection.
 These results do not certify every game, region, or save combination. Linux/macOS builds
 and physical serial hardware are not validated by the Windows test run.
+The nightly port is not covered by that game confirmation. Its first test failed
+Ranger transfer and cartridge switching; test 2 addresses the reproduced reset
+regression and restores both tested radio power paths. Full game retesting is required.
 
 ## Credits and Source
 

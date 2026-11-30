@@ -215,6 +215,8 @@ NDSCartSlot::~NDSCartSlot() noexcept
 void NDSCartSlot::Reset() noexcept
 {
     SetLogicalNum(Num);
+    // Console reset clears EXMEMCNT's cartridge ownership bits.
+    CPUSelect = 0;
 
     // on DS, the cart interface is always powered on
     // on DSi, start powered off - SCFG_MC is used to power the interface up/down
@@ -225,6 +227,8 @@ void NDSCartSlot::Reset() noexcept
 
     for (auto& inter : Interfaces)
         inter.Reset();
+
+    CartActive = (Cart != nullptr) && (PowerState == 2);
 
     Key2_X = 0;
     Key2_Y = 0;

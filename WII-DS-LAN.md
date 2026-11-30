@@ -30,3 +30,9 @@ nonblocking PocketWalker transport are retained. IR cartridge SPI/SRAM handling
 is adapted to the upstream cartridge interface. Use normal saves, not old
 savestates. The Android-only listener-lifecycle change is not included.
 No GitHub release has been uploaded; local and two-device tests remain required.
+
+The first nightly candidate failed manual testing. Test 2 fixes cartridge-bus
+ownership/activity on console reset and retains the prior per-backend IRQ13
+power behavior rather than applying the upstream infrastructure power change
+to these compatibility radios. Native tests cover the reproduced reset and
+power regressions; actual event boot and Ranger transfer remain manual gates.
