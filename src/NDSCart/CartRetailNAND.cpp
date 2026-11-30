@@ -255,7 +255,8 @@ u32 CartRetailNAND::ROMCommandReceive()
         if (SRAMWindow == 0)
         {
             // regular ROM mode
-            if (ROMAddr >= SRAMBase && ROMAddr < (SRAMBase+SRAMLength))
+            // Read-only distribution carts can omit the NAND save base.
+            if (SRAMBase && ROMAddr >= SRAMBase && ROMAddr < (SRAMBase+SRAMLength))
                 return 0xFFFFFFFF;
 
             return CartRetail::ROMCommandReceive();
