@@ -188,10 +188,10 @@ void WifiRanger::Reset()
 
     CurChannel = 0;
 
-    Firmware::FirmwareConsoleType console = fwheader.ConsoleType;
-    if (console == Firmware::FirmwareConsoleType::DS)
+    const auto console = fwheader.ConsoleType;
+    if (console == Firmware::FirmwareConsoleType::DS || console == Firmware::FirmwareConsoleType::iQueDS)
         IOPORT(0x000) = 0x1440;
-    else if (console == Firmware::FirmwareConsoleType::DSLite)
+    else if (console == Firmware::FirmwareConsoleType::DSLite || console == Firmware::FirmwareConsoleType::iQueDSLite)
         IOPORT(0x000) = 0xC340;
     else if (NDS.ConsoleType == 1 && console == Firmware::FirmwareConsoleType::DSi)
         IOPORT(0x000) = 0xC340; // DSi has the modern DS-wifi variant
@@ -404,7 +404,7 @@ void WifiRanger::SetIRQ13()
 {
     SetIRQ(13);
 
-    if ((IOPORT(W_ModeWEP) & 0x7) != 3)
+    if ((IOPORT(W_ModeWEP) & 0x7) == 0)
     {
         if (!(IOPORT(W_PowerTX) & (1<<1)))
         {

@@ -23,6 +23,10 @@ or router port forwarding is required. Test with copied game saves.
 
 Related Dolphin implementation: https://github.com/ATEMVEGETA/Dolphin/pull/1
 
-This candidate preserves the Connectivity r2 core. Nightly core changes and
-the Android PocketWalker listener-lifecycle changes are deliberately separate
-from this first LAN integration test. No GitHub release has been uploaded.
+This test candidate merges official melonDS development commit
+`ff972523f8a70e877dd054439876c3c8c6b79197` (2026-11-22) into Connectivity r2.
+The dual radio backends, B2/W2 comparator fix, 100-instance routing, IR UI and
+nonblocking PocketWalker transport are retained. IR cartridge SPI/SRAM handling
+is adapted to the upstream cartridge interface. Use normal saves, not old
+savestates. The Android-only listener-lifecycle change is not included.
+No GitHub release has been uploaded; local and two-device tests remain required.

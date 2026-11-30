@@ -1,7 +1,8 @@
-# melonDS 1.1 Connectivity (Unofficial)
+# melonDS Connectivity Nightly LAN Test (Unofficial)
 
-Based on official melonDS 1.1, commit
-`b86390e4428bf38ce4c1ce0e9ca446d6d25955e8`.
+Connectivity r2 merged with official melonDS development commit
+`ff972523f8a70e877dd054439876c3c8c6b79197` (2026-11-22).
+This is an unpublished test candidate, not a replacement for the tested r2 release.
 This is a separate connectivity build, not an official melonDS release.
 The Windows x64 build uses the normal melonDS interface and controls.
 It does not contain the Playnite launcher's custom controls, menus or microphone hotkey.
@@ -50,6 +51,7 @@ does not change its slot. If a numbered save does not exist, the emulator can lo
 Save states carry new connectivity/profile flags; old or incompatible states are rejected.
 This includes states for games that previously inherited Ranger but now run under Legacy.
 Use normal in-game saves when moving between emulator builds.
+The nightly core uses a newer savestate format; do not load 1.1 savestates here.
 
 Automated checks cover 100-instance identities and routing, 50 isolated IR pairs, TCP/ENet
 late connection and reconnection, absent PocketWalker/serial peers, backend selection,
