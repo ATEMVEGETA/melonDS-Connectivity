@@ -5,6 +5,9 @@ IR, and Wii connectivity.
 
 **[Download melonDS 1.1 Connectivity r2](https://github.com/ATEMVEGETA/melonDS-Connectivity/releases/tag/v1.1-connectivity-r2)**
 
+This checkout also contains an unpublished nightly/LAN release candidate.
+See [candidate status and required validation](CONNECTIVITY.md). It has not been uploaded as a release.
+
 - Local IR for Pokemon Black 2 / White 2, including the fix for a stall before saving.
 - Pokewalker support with nonblocking PocketWalker connection and an IR settings menu.
 - Per-game wireless compatibility for Pokemon Ranger, Relocator, and tested event
@@ -18,8 +21,9 @@ See [connection setup and save behavior](CONNECTIVITY.md), [Windows release buil
 instructions](RELEASE-BUILD.md), and [the upstream license](LICENSE). Keep backups of
 in-game saves when switching builds. Savestates are not interchangeable across radio profiles.
 
-Windows testing confirmed the Ranger transfer with Ranger opened second and ROM
-reload after a Wii connection. Linux, macOS, physical serial adapters, and every
+The original Ranger confirmation was superseded by a later failure report; a
+complete transfer passed with matching radios in the diagnostic candidate.
+ROM reload after a Wii connection was confirmed. Linux, macOS, physical serial adapters, and every
 game or region are not claimed as tested. No games, BIOS, firmware dumps, or saves
 are included.
 

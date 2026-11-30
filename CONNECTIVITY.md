@@ -1,4 +1,4 @@
-# melonDS Connectivity Nightly LAN Test 2 (Unofficial)
+# melonDS Connectivity Nightly LAN Candidate (Unofficial)
 
 Connectivity r2 merged with official melonDS development commit
 `ff972523f8a70e877dd054439876c3c8c6b79197` (2026-11-22).
@@ -13,7 +13,10 @@ It does not contain the Playnite launcher's custom controls, menus or microphone
   Use **System > Multiplayer > Launch new instance**. Games still enforce their own player limits.
 - Union Room routing keeps simultaneous parent sessions separate, including reused client IDs.
 - Each console selects its own radio backend from the inserted cartridge when it boots or resets.
-  The three Ranger titles use Ranger; other carts and empty firmware boots use Legacy.
+  The three Ranger titles and Pokemon Diamond, Pearl, Platinum, HeartGold and
+  SoulSilver use Ranger. Distribution cartridges, Gen5 and empty firmware boots
+  use Legacy. The selection depends only on the inserted ROM's game ID and
+  requires no launch flags, shortcut, compatibility selector or other instance.
   ROMs can be opened in any order, without restarting other consoles.
   Both backends carry the RF channel for local multiplayer, including command acknowledgments
   and default replies. The legacy receiver and its timer fix are unchanged.
@@ -59,13 +62,19 @@ late connection and reconnection, absent PocketWalker/serial peers, backend sele
 lifecycle and native beacon lengths, actual frontend settings, clean-profile startup and shutdown.
 The r2 tests also cover Legacy/Ranger beacon delivery and a synthetic guest powering off
 followed by ROM reload in the same window and a Ranger-profile cartridge opening second.
-On the original 1.1 r2 base, the maintainer confirmed the game checks on Windows, including
-a Ranger transfer with Ranger opened second and ROM reload after a Wii connection.
+The earlier Ranger confirmation for 1.1 r2 was superseded by a later failure report.
+The maintainer confirmed a complete Ranger/Pearl transfer with both consoles forced
+to Ranger in diagnostic test 3, and confirmed the repaired Event ROM loading in
+normal mode. This candidate selects the matching Ranger/Pearl radios automatically.
 These results do not certify every game, region, or save combination. Linux/macOS builds
 and physical serial hardware are not validated by the Windows test run.
-The nightly port is not covered by that game confirmation. Its first test failed
-Ranger transfer and cartridge switching; test 2 addresses the reproduced reset
-regression and restores both tested radio power paths. Full game retesting is required.
+The zero-save-base NAND cartridge fix keeps distribution ROM banners and code
+visible during firmware boot. The nightly reset fix also preserves cartridge bus
+ownership on reset. Neither fix changes in-game dates or saves.
+Full game retesting is required before publication, especially complete Event-to-Gen4
+distributions (the receiver now uses Ranger), Union Room, HGSS/PocketWalker, Wii,
+B2/W2 IR followed by saves, ROM opening order, and physical two-PC LAN transfers.
+The EXE is a release candidate, not a claim that every connection is qualified.
 
 ## Credits and Source
 

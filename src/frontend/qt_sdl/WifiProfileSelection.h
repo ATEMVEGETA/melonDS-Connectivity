@@ -13,7 +13,11 @@ namespace melonDS
 constexpr WifiProfile WifiProfileForGameCode(std::string_view code)
 {
     const auto game = code.substr(0, 3);
-    return game == "ARG" || game == "YP2" || game == "B3R"
+    // Ranger and its receiving games must agree before either radio starts.
+    const bool ranger = game == "ARG" || game == "YP2" || game == "B3R";
+    const bool generation4 = game == "ADA" || game == "APA" || game == "CPU" ||
+                             game == "IPK" || game == "IPG";
+    return ranger || generation4
         ? WifiProfile::Ranger : WifiProfile::Legacy;
 }
 
