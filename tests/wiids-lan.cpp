@@ -79,11 +79,24 @@ void Pump()
         std::this_thread::sleep_for(std::chrono::milliseconds(2));
     }
 }
-void Run(const char* peerIP, const char* environment)
+void Run(const char* peerIP, const char* environment, const char* savedPeer = nullptr)
 {
     Check(!_putenv_s("WII_DS_PEER_IPV4", environment), "set transport environment");
-    Check(Bridge::ConfigureAutomatic(&token, true, false), "configure auto bridge");
+    Check(Bridge::ConfigureAutomatic(&token, true, false, savedPeer), "configure auto bridge");
     const unsigned port = 7065 + Bridge::IdentitySlot(&token);
+    if (std::string(peerIP) == "127.0.0.1")
+        Check(!Bridge::LANMAC(&token), "local transport changed firmware MAC");
+    else
+    {
+        const auto mac = Bridge::LANMAC(&token);
+        Check(mac && (*mac)[0] == 2 && (*mac)[5] == port - 7065, "LAN identity missing");
+        Check(Bridge::LANMAC(&token) == mac, "LAN identity is unstable");
+        int secondToken = 0;
+        Check(Bridge::ConfigureAutomatic(&secondToken, true, false, peerIP), "second LAN context");
+        const auto other = Bridge::LANMAC(&secondToken);
+        Check(other && other != mac, "same-PC LAN instances share an identity");
+        Bridge::Release(&secondToken);
+    }
     UDP peer(peerIP), wrongPort(peerIP), foreign("127.0.0.2");
     const std::vector<char> hello(Hello, Hello + sizeof(Hello) - 1);
     const std::vector<char> stop{'W','D','S','B','0','0','0','1',8,0,0};
@@ -125,9 +138,14 @@ int main(int argc, char** argv)
         Check(WiiDSLan::Parse(nullptr).IsLocal(), "unset environment no longer defaults local");
         Run("127.0.0.1", "");
         Run("127.0.0.1", "127.0.0.1");
-        if (argc == 2) Run(argv[1], argv[1]);
+        Run("127.0.0.1", "bad-host", "");
+        if (argc == 2)
+        {
+            Run(argv[1], argv[1]);
+            Run(argv[1], "bad-host", argv[1]);
+        }
         Check(!_putenv_s("WII_DS_PEER_IPV4", "bad-host"), "set malformed environment");
-        Check(Bridge::ConfigureAutomatic(&token, true, false), "configure invalid transport");
+        Check(!Bridge::ConfigureAutomatic(&token, true, false), "invalid transport not rejected");
         Pump();
         Check(!Bridge::IsActive(&token), "invalid transport gained peer");
         { UDP probe("127.0.0.1", 7065); }

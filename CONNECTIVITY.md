@@ -1,11 +1,14 @@
-# melonDS Connectivity Nightly LAN Candidate (Unofficial)
+# melonDS Connectivity r3: Nightly and LAN (Unofficial Beta)
 
 Connectivity r2 merged with official melonDS development commit
 `ff972523f8a70e877dd054439876c3c8c6b79197` (2026-11-22).
-This is an unpublished test candidate, not a replacement for the tested r2 release.
+Downloads are available on the [r3 beta release](https://github.com/ATEMVEGETA/melonDS-Connectivity/releases/tag/v1.1-connectivity-r3).
 This is a separate connectivity build, not an official melonDS release.
 The Windows x64 build uses the normal melonDS interface and controls.
 It does not contain the Playnite launcher's custom controls, menus or microphone hotkey.
+Native Mac packages are separate downloads; see the platform test status below.
+For step-by-step PocketWalker, local B2/W2 and TCP IR instructions, read
+[IR-SETUP.md](IR-SETUP.md). Wii-DS LAN setup is in [WII-DS-LAN.md](WII-DS-LAN.md).
 
 ## Connections
 
@@ -62,19 +65,35 @@ late connection and reconnection, absent PocketWalker/serial peers, backend sele
 lifecycle and native beacon lengths, actual frontend settings, clean-profile startup and shutdown.
 The r2 tests also cover Legacy/Ranger beacon delivery and a synthetic guest powering off
 followed by ROM reload in the same window and a Ranger-profile cartridge opening second.
-The earlier Ranger confirmation for 1.1 r2 was superseded by a later failure report.
-The maintainer confirmed a complete Ranger/Pearl transfer with both consoles forced
-to Ranger in diagnostic test 3, and confirmed the repaired Event ROM loading in
-normal mode. This candidate selects the matching Ranger/Pearl radios automatically.
-These results do not certify every game, region, or save combination. Linux/macOS builds
-and physical serial hardware are not validated by the Windows test run.
+The earlier 1.1 r2 Ranger failure led to the repaired automatic per-console radio
+selection in this release. The maintainer subsequently reported the local
+connectivity checks working, including complete Ranger transfer and Event ROMs.
+The maintainer also reported the prior arm64 Mac RC1 local tests working after
+extracting on the Mac. Those results are not fresh retail-game tests of every
+updated Mac asset, Intel host, region or save combination. Physical serial
+hardware and Linux gameplay remain unverified.
 The zero-save-base NAND cartridge fix keeps distribution ROM banners and code
 visible during firmware boot. The nightly reset fix also preserves cartridge bus
 ownership on reset. Neither fix changes in-game dates or saves.
-Full game retesting is required before publication, especially complete Event-to-Gen4
-distributions (the receiver now uses Ranger), Union Room, HGSS/PocketWalker, Wii,
-B2/W2 IR followed by saves, ROM opening order, and physical two-PC LAN transfers.
-The EXE is a release candidate, not a claim that every connection is qualified.
+A tester confirmed Wii-DS LAN between two PCs: one running Dolphin and one
+running melonDS. Several DS computers joining one Dolphin session at once is
+implemented and covered by native endpoint/round tests, but not confirmed by
+that two-PC test. The native limit remains 15 associated DS clients overall,
+and each game can impose a lower player limit. The beta label does not promise
+that every connection is qualified. Preserve save backups and report full
+transfers, saves and repeated reconnects, not just discovery.
+
+## macOS Packages
+
+Transfer the ZIP unopened and extract it, including any inner ZIPs, on the Mac.
+Windows extraction can discard executable permissions and framework symlinks.
+Keep the surrounding portable folder structure in a writable location. No Qt,
+Homebrew or Xcode installation is needed to run packaged apps. Current native
+packages require macOS 15 or newer and are ad-hoc signed, not Developer-ID
+signed/notarized; use Apple's normal trusted-app approval flow when prompted.
+Do not disable Gatekeeper globally. The custom PocketWalker Mac companion is
+separate from the older upstream companion and still needs its own real-save
+and HGSS tests. See [the IR guide](IR-SETUP.md) before choosing connection modes.
 
 ## Credits and Source
 
