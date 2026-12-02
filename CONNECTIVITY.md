@@ -5,7 +5,6 @@ Connectivity r2 merged with official melonDS development commit
 Downloads are available on the [r3 beta release](https://github.com/ATEMVEGETA/melonDS-Connectivity/releases/tag/v1.1-connectivity-r3).
 This is a separate connectivity build, not an official melonDS release.
 The Windows x64 build uses the normal melonDS interface and controls.
-It does not contain the Playnite launcher's custom controls, menus or microphone hotkey.
 Native Mac packages are separate downloads; see the platform test status below.
 For step-by-step PocketWalker, local B2/W2 and TCP IR instructions, read
 [IR-SETUP.md](IR-SETUP.md). Wii-DS LAN setup is in [WII-DS-LAN.md](WII-DS-LAN.md).
