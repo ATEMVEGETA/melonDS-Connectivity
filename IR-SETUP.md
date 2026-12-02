@@ -51,8 +51,8 @@ server listening address, not the address a client should connect to.
 - The [ATEMVEGETA custom fork](https://github.com/ATEMVEGETA/PocketWalker) uses
   `.pwsav` snapshots containing EEPROM, emulator state and RTC metadata. Keep the
   matching basename: for `rom.bin`, place `rom.pwsav` beside it, then open the ROM.
-- The original [h4lfheart PocketWalker](https://github.com/h4lfheart/pocketwalker)
-  uses raw EEPROM `.sav` files. Its save behavior is not the custom fork's behavior.
+- The official [h4lfheart PocketWalker](https://github.com/h4lfheart/pocketwalker)
+  currently uses raw EEPROM `.sav` files. Its save behavior is not the custom fork's behavior.
 - Renaming a file does not convert it. Do not pass a `.pwsav` through the raw
   **Import Save** command or overwrite the original while testing. Always test a copy.
 - The new custom Mac PocketWalker is initially a test build. Report loading,
