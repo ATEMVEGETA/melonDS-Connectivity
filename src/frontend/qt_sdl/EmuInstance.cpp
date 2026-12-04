@@ -1274,14 +1274,8 @@ bool EmuInstance::updateConsole() noexcept
         nextndscart = std::move(nextCart);
         changeCart = false;
     }
-    const auto profile = ConnectivityWifiProfileForGameCode(nextndscart
-        ? std::string_view(nextndscart->GetHeader().GameCode, 4) : std::string_view{});
-#ifdef MELONDS_CONNECTIVITY_DIAGNOSTICS
-    Log(Info, "Connectivity diagnostic: instance=%d game=%.4s radio=%s\n", instanceID,
-        nextndscart ? nextndscart->GetHeader().GameCode : "----",
-        profile == WifiProfile::Ranger ? "ranger" : "legacy");
-    fflush(stdout);
-#endif
+    const std::string gameCode = nextndscart
+        ? std::string(nextndscart->GetHeader().GameCode, 4) : std::string{};
 
     if (auto* cartsd = dynamic_cast<NDSCart::CartSD*>(nextndscart.get()))
     {
@@ -1379,6 +1373,13 @@ bool EmuInstance::updateConsole() noexcept
         args = &(*dsiargs);
     }
 
+    const auto sessionProfile = ConnectivityWifiProfileForGameCode(gameCode);
+#ifdef MELONDS_CONNECTIVITY_DIAGNOSTICS
+    Log(Info, "Connectivity diagnostic: instance=%d game=%.4s radio=%s\n", instanceID,
+        nextndscart ? nextndscart->GetHeader().GameCode : "----",
+        sessionProfile == WifiProfile::Ranger ? "ranger" : "legacy");
+    fflush(stdout);
+#endif
     renderLock.lock();
     if ((!nds) || (consoleType != nds->ConsoleType))
     {
@@ -1393,7 +1394,14 @@ bool EmuInstance::updateConsole() noexcept
         else
             nds = new NDS(std::move(ndsargs), this);
 
-        nds->Wifi.RequestProfile(profile);
+        nds->Wifi.SetProfileSelector([this] {
+            if (WiiDSBridge::IsEnabled(this)) return nds->Wifi.GetProfile();
+            const auto* cart = nds->GetNDSCart();
+            return ConnectivityWifiProfileForGameCode(cart
+                ? std::string_view(cart->GetHeader().GameCode, 4) : std::string_view{},
+                nds->ConsoleType == 0 && !nds->IsRunningGame());
+        });
+        nds->Wifi.RequestProfile(sessionProfile);
         nds->Reset();
         loadRTCData();
         emuThread->updateVideoRenderer();
@@ -1424,7 +1432,7 @@ bool EmuInstance::updateConsole() noexcept
     }
 
     // loads the carts later -- to be sure that everything else is initialized
-    nds->Wifi.RequestProfile(profile);
+    nds->Wifi.RequestProfile(sessionProfile);
     nds->SetNDSCart(std::move(nextndscart));
     if (consoleType == 1)
         nds->EjectGBACart();

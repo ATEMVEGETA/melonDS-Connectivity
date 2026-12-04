@@ -55,7 +55,21 @@ void Wifi::Reset()
 }
 
 void Wifi::DoSavestate(Savestate* file) { Backend->DoSavestate(file); }
-void Wifi::SetPowerCnt(u32 val) { Backend->SetPowerCnt(val); }
+void Wifi::SetPowerCnt(u32 val)
+{
+    if ((val & 2) && !Backend->IsPowerEnabled() && ProfileSelector)
+    {
+        const auto profile = ProfileSelector();
+        if (profile != ActiveProfile)
+        {
+            // The guest is starting a powered-off Wi-Fi module, not an active
+            // link. Recreate only the radio before its initialization begins.
+            RequestProfile(profile);
+            Reset();
+        }
+    }
+    Backend->SetPowerCnt(val);
+}
 void Wifi::USTimer(u32 param) { Backend->USTimer(param); }
 u16 Wifi::Read(u32 addr) { return Backend->Read(addr); }
 void Wifi::Write(u32 addr, u16 val) { Backend->Write(addr, val); }

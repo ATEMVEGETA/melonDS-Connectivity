@@ -367,6 +367,7 @@ public: // TODO: Encapsulate the rest of these members
     [[nodiscard]] const NDSCart::CartCommon* GetNDSCart() const { return NDSCartSlot.GetCart(); }
     virtual void SetNDSCart(std::unique_ptr<NDSCart::CartCommon>&& cart);
     [[nodiscard]] bool CartInserted() const noexcept { return NDSCartSlot.GetCart() != nullptr; }
+    [[nodiscard]] bool IsRunningGame() const noexcept { return RunningGame; }
     virtual std::unique_ptr<NDSCart::CartCommon> EjectCart() { return NDSCartSlot.EjectCart(); }
 
     [[nodiscard]] u8* GetNDSSave() { return NDSCartSlot.GetSaveMemory(); }

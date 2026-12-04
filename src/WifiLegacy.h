@@ -165,6 +165,7 @@ public:
     void DoSavestate(Savestate* file) override;
 
     void SetPowerCnt(u32 val) override;
+    bool IsPowerEnabled() const override { return Enabled; }
 
     void USTimer(u32 param) override;
 
@@ -186,7 +187,7 @@ private:
     static const int kTimerInterval = 8;
     static const u32 kTimeCheckMask = ~(kTimerInterval - 1);
 
-    bool Enabled;
+    bool Enabled = false;
     bool PowerOn;
 
     s32 TimerError;

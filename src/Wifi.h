@@ -19,6 +19,7 @@
 #ifndef WIFI_H
 #define WIFI_H
 #include <memory>
+#include <functional>
 #include "WifiBackend.h"
 
 #include "Savestate.h"
@@ -177,12 +178,14 @@ public:
     // Applied only by a console reset, never in the middle of a radio session.
     void RequestProfile(WifiProfile profile) { RequestedProfile = profile; }
     WifiProfile GetProfile() const { return ActiveProfile; }
+    void SetProfileSelector(std::function<WifiProfile()> selector) { ProfileSelector = std::move(selector); }
 
 private:
     melonDS::NDS& NDS;
     WifiProfile RequestedProfile = WifiProfile::Legacy;
     WifiProfile ActiveProfile = WifiProfile::Legacy;
     std::unique_ptr<WifiBackend> Backend;
+    std::function<WifiProfile()> ProfileSelector;
 };
 }
 #endif

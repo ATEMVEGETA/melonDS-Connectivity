@@ -21,7 +21,7 @@ constexpr WifiProfile WifiProfileForGameCode(std::string_view code)
         ? WifiProfile::Ranger : WifiProfile::Legacy;
 }
 
-inline WifiProfile ConnectivityWifiProfileForGameCode(std::string_view code)
+inline WifiProfile ConnectivityWifiProfileForGameCode(std::string_view code, bool firmware = false)
 {
 #ifdef MELONDS_CONNECTIVITY_DIAGNOSTICS
     if (const char* value = std::getenv("MELONDS_TEST_WIFI_PROFILE"))
@@ -30,7 +30,12 @@ inline WifiProfile ConnectivityWifiProfileForGameCode(std::string_view code)
         if (std::string_view(value) == "legacy") return WifiProfile::Legacy;
     }
 #endif
-    return WifiProfileForGameCode(code);
+    const auto game = code.substr(0, 3);
+    const bool generation4 = game == "ADA" || game == "APA" || game == "CPU" ||
+                             game == "IPK" || game == "IPG";
+    // An inserted Gen4 cartridge is not the program running in Download Play.
+    // Keep that receiver on the legacy radio used by the Relocator host.
+    return generation4 && firmware ? WifiProfile::Legacy : WifiProfileForGameCode(code);
 }
 }
 #endif

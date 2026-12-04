@@ -15,6 +15,7 @@ public:
     virtual void Reset() = 0;
     virtual void DoSavestate(Savestate* file) = 0;
     virtual void SetPowerCnt(u32 val) = 0;
+    virtual bool IsPowerEnabled() const = 0;
     virtual void USTimer(u32 param) = 0;
     virtual u16 Read(u32 addr) = 0;
     virtual void Write(u32 addr, u16 val) = 0;
