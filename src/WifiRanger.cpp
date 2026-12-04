@@ -2369,7 +2369,19 @@ void WifiRanger::Write(u32 addr, u16 val)
 
     case W_USCompare0:
         USCompare = (USCompare & 0xFFFFFFFFFFFF0000) | (u64)(val & 0xFC00);
-        if (val & 0x0001) BlockBeaconIRQ14 = true;
+        if (val & 0x0001)
+        {
+            BlockBeaconIRQ14 = true;
+            // Software may rearm after this interval's MSTimer check. Match
+            // the legacy radio instead of losing the wakeup until wraparound.
+            if (PowerOn && (IOPORT(W_USCountCnt) & 0x0001) &&
+                (IOPORT(W_USCompareCnt) & 0x0001) &&
+                (USCounter & ~0x3FFULL) == USCompare)
+            {
+                BlockBeaconIRQ14 = false;
+                SetIRQ14(0);
+            }
+        }
         return;
     case W_USCompare1: USCompare = (USCompare & 0xFFFFFFFF0000FFFF) | ((u64)val << 16); return;
     case W_USCompare2: USCompare = (USCompare & 0xFFFF0000FFFFFFFF) | ((u64)val << 32); return;
