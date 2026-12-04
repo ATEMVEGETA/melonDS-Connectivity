@@ -1,8 +1,8 @@
 # Windows x64 Release Build
 
-The r2 release provides the tested single EXE, the tagged melonDS source,
+The r4 release provides the tested single EXE, the tagged melonDS source,
 and a separate dependency source archive. Download the archive from the
-[r2 release](https://github.com/ATEMVEGETA/melonDS-Connectivity/releases/tag/v1.1-connectivity-r2).
+[r4 release](https://github.com/ATEMVEGETA/melonDS-Connectivity/releases/tag/v1.1-connectivity-r4).
 It contains the preserved dependency source tarballs, pinned vcpkg recipes with their
 patches, installed package version/feature inventory, and SHA-256 checksums.
 Dependency license notices are in [licenses](licenses).
@@ -18,7 +18,7 @@ where those tools are on PATH, check out the release tag and prepare vcpkg:
 ```bash
 git clone https://github.com/ATEMVEGETA/melonDS-Connectivity.git
 cd melonDS-Connectivity
-git checkout v1.1-connectivity-r2
+git checkout v1.1-connectivity-r4
 git clone https://github.com/Microsoft/vcpkg.git ../vcpkg-connectivity
 git -C ../vcpkg-connectivity checkout dd3097e305afa53f7b4312371f62058d2e665320
 ../vcpkg-connectivity/bootstrap-vcpkg.bat -disableMetrics
@@ -40,9 +40,10 @@ cmake -S . -B build-connectivity -G Ninja \
   -DVCPKG_HOST_TRIPLET=x64-mingw-static-release \
   -DVCPKG_APPLOCAL_DEPS=OFF -DENABLE_DEBUG_DEPS=OFF \
   -DENABLE_LTO=OFF -DENABLE_LTO_RELEASE=OFF \
-  '-DMELONDS_VERSION_SUFFIX= - Connectivity r2 (unofficial)' \
-  -DMELONDS_EMBED_BUILD_INFO=ON -DMELONDS_GIT_BRANCH=connectivity-1.1 \
-  -DMELONDS_GIT_HASH=b86390e4428bf38ce4c1ce0e9ca446d6d25955e8 \
+  '-DMELONDS_VERSION_SUFFIX= - Connectivity Relocator test 2 (unofficial)' \
+  -DMELONDS_CONNECTIVITY_DIAGNOSTICS=OFF \
+  -DMELONDS_EMBED_BUILD_INFO=ON -DMELONDS_GIT_BRANCH=codex/relocator-pair-policy-20261204 \
+  -DMELONDS_GIT_HASH=d0e121ed2f82ccd23fcb36c797460cbb1d2fad02 \
   -DMELONDS_BUILD_PROVIDER=Connectivity
 cmake --build build-connectivity --target melonDS
 ```
@@ -50,3 +51,9 @@ cmake --build build-connectivity --target melonDS
 The release used a previously built static vcpkg cache. A fresh build from
 these inputs is not claimed to be byte-identical or tested offline.
 The SHA-256 published with the release identifies the distributed binary.
+
+The distributed executable is the exact validated Release build, not a debug
+build. Its internal title retains the validation label above. The r4 tag adds
+release documentation to that source without changing the compiled code. Mac
+build helpers used for the native packages are supplied separately, with exact
+source revisions and validation records in `BUILD-PROVENANCE.json`.
